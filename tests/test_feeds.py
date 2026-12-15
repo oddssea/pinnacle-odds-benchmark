@@ -3,8 +3,9 @@ import unittest
 
 import json
 
-from feeds import OddsseaFeed, OwlsInsightFeed, PinnFeedFeed, PinnoddsFeed
+from feeds import OddsseaFeed, OwlsInsightFeed, PinnFeedFeed, PinnoddsFeed, PinnradarFeed
 from bench.feed import RECONNECT, from_american
+from feeds import FEEDS
 
 MATCH = 1641550124     # the prematch match
 EVENT = 1641561892     # its in-play event, the id every feed gives it
@@ -60,6 +61,17 @@ class Feeds(unittest.TestCase):
             {"type": "total", "period": 0, "prices": [{"designation": "over", "price": -105, "points": 2.5},
                                                       {"designation": "under", "price": -115, "points": 2.5}]}]}})
         self.assertEqual(got, {("prematch", "soccer", (EVENT, "regular", 0, "total", 2.5), (1.952, 1.869), False)})
+
+    def test_pinnradar_reads_as_pinnodds(self):
+        update = {"type": "live", "op": "upd", "sport_id": 2, "topic": "matchups/reg/sp/33/live/ld", "rec": {
+            "id": EVENT, "units": "Regular", "isLive": True, "type": "matchup", "markets": [
+                {"type": "spread", "period": 0, "status": "open", "prices": [
+                    {"designation": "home", "points": -2.5, "price": 111},
+                    {"designation": "away", "points": 2.5, "price": -134}]}]}}
+        self.assertEqual(keys(PinnradarFeed(""), update), keys(PinnoddsFeed(""), update))
+        self.assertEqual(keys(PinnradarFeed(""), update),
+                         {("live", "tennis", (EVENT, "regular", 0, "handicap", -2.5), (2.11, 1.746), False)})
+        self.assertIn("pinnradar", FEEDS)
 
     def test_from_american(self):
         # -264 is 1.3787..., which the oddssea stream gives as 1.378.
