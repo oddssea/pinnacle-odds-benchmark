@@ -2,7 +2,7 @@
 changes. The websockets library answers its pings."""
 import json
 
-from bench.feed import RECONNECT, SIDES, OddsFeed, Quote, line_value, unit_name
+from bench.feed import RECONNECT, SIDES, OddsFeed, Quote, decimal, line_value, unit_name
 
 
 class OddsseaFeed(OddsFeed):
@@ -16,8 +16,9 @@ class OddsseaFeed(OddsFeed):
         return {"X-API-Key": self.key}
 
     def subscribe(self):
-        # Without "live": true the stream carries prematch and in play.
-        return json.dumps({"op": "subscribe", "sports": list(self.sports), "oddsFormat": "american"})
+        # Without "live": true the stream carries prematch and in play. Decimal is the stream's own price; its other
+        # formats are converted from it.
+        return json.dumps({"op": "subscribe", "sports": list(self.sports), "oddsFormat": "decimal"})
 
     def control(self, message):
         # Sent before the server restarts. A new connection starts with a fresh snapshot.
@@ -31,11 +32,11 @@ class OddsseaFeed(OddsFeed):
         if sport is None:
             return
         phase = "live" if event.get("live") else "prematch"
-        match = event.get("matchId") or event["id"]
         for m in event.get("markets") or []:
             market = "moneyline" if m["market"] == "1x2" else m["market"]
             if m.get("status") != "open" or market not in SIDES:
                 continue
-            prices = tuple((m.get("prices") or {}).get(side) for side in SIDES[market])
-            key = (match, unit_name(event.get("unit")), m["period"], market, line_value(m.get("line")))
+            prices = tuple(decimal((m.get("prices") or {}).get(side)) for side in SIDES[market])
+            # The event's own id, not its matchId: the other feeds give an in-play event the id it has in play.
+            key = (event["id"], unit_name(event.get("unit")), m["period"], market, line_value(m.get("line")))
             yield Quote(phase, sport, key, prices, t, message["type"] == "snapshot")

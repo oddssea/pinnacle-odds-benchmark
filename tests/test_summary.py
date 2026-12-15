@@ -6,6 +6,7 @@ import tempfile
 import unittest
 
 from bench.compare import changes, figures, match
+from bench.feed import from_american
 from bench.normalize import read
 from bench.summary import table_rows, write_table
 from feeds import OddsseaFeed, PinnoddsFeed
@@ -16,12 +17,12 @@ S = 10**9
 def ours(t, home):
     return [t, "f", json.dumps({"type": "update", "event": {"id": 2, "matchId": 77, "sportId": 29, "live": True,
             "markets": [{"market": "1x2", "period": 0, "status": "open",
-                         "prices": {"home": home, "away": 300, "draw": 250}}]}})]
+                         "prices": {"home": from_american(home), "away": 4.0, "draw": 3.5}}]}})]
 
 
 def theirs(t, home):
     return [t, "f", json.dumps({"type": "live", "op": "upd", "sport_id": 1, "rec": {
-            "id": 9, "parentId": 77, "isLive": True, "type": "matchup", "markets": [
+            "id": 2, "isLive": True, "type": "matchup", "markets": [
                 {"type": "moneyline", "period": 0, "prices": [{"designation": "home", "price": home},
                                                               {"designation": "away", "price": 300},
                                                               {"designation": "draw", "price": 250}]}]}})]

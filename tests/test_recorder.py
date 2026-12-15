@@ -58,7 +58,7 @@ class Recording(unittest.TestCase):
         self.assertEqual(info["frames"], 8)
         self.assertEqual(info["unreadable"], 0)
         # the second connection's snapshot resends price 100: a snapshot, never a change
-        self.assertEqual([q.prices[0] for q in quotes], [100, 110, 120, 100, 110, 120])
+        self.assertEqual([q.prices[0] for q in quotes], [2.0, 2.1, 2.2, 2.0, 2.1, 2.2])
         self.assertEqual([q.snapshot for q in quotes], [True, False, False, True, False, False])
         self.assertEqual(changes(quotes, quotes[0].t - 10**11), [quotes[1], quotes[2], quotes[4], quotes[5]])
 

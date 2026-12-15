@@ -17,8 +17,8 @@ class Quote:
     """One market's prices as a feed delivered them."""
     phase: str          # "live" (in play) or "prematch"
     sport: str          # soccer, basketball, tennis, hockey, e-sports or volleyball
-    market: tuple       # (match id, unit, period, market, line): the same key in every feed
-    prices: tuple       # American odds in the order of SIDES; None for a side the market lacks (no draw)
+    market: tuple       # (event id, unit, period, market, line): the same key in every feed
+    prices: tuple       # decimal odds at three places in the order of SIDES; None for a side the market lacks
     t: int              # arrival in ns, on the recorder's clock
     snapshot: bool      # part of the feed's starting state, so never a change
 
@@ -53,6 +53,22 @@ class OddsFeed(ABC):
 def unit_name(unit: str | None) -> str:
     # A match's own score comes as "Regular" or with no unit at all.
     return (unit or "regular").lower()
+
+
+def decimal(price) -> float | None:
+    """A decimal price as compared: three places, the precision of the oddssea stream."""
+    return None if price is None else round(float(price), 3)
+
+
+def from_american(price: int | None) -> float | None:
+    """An American price as decimal odds at three places, for a feed that sends only American odds. The decimal is
+    cut, not rounded, which is how the oddssea stream's decimals relate to the same American price: -264 is
+    1.3787..., and the oddssea stream sends 1.378."""
+    if price is None:
+        return None
+    price = int(price)
+    thousandths = 1000 + 10 * price if price > 0 else 1000 + 100_000 // -price
+    return thousandths / 1000
 
 
 def line_value(line) -> float | None:

@@ -34,7 +34,9 @@ same figures.
 Each feed records in its own process, and every message is stamped the moment it arrives, before it is read.
 
 A change is a market moving to a new price. A feed's first price for a market, its snapshot and a resend after a
-reconnect are not changes. The first 20 seconds of each slot are left out.
+reconnect are not changes. The first 20 seconds of each slot are left out. A market is the event's own id (both feeds
+use Pinnacle's ids), its unit, period, market type and line. Prices are compared as decimal odds at three places: the
+oddssea stream sends them so, and a feed that sends only American odds is converted, cut to three places.
 
 A change in one feed is paired with the other feed's change to the same market and prices nearest in time, within
 60 seconds, each change used once. Whichever arrived first is time zero.

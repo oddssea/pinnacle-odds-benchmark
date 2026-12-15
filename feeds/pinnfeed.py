@@ -1,8 +1,9 @@
 """PinnFeed's stream: events and markets arrive as separate changes, and a market names only its event, so the class
-remembers each event. Its "spread" is the other feeds' "handicap"."""
+remembers each event. Its "spread" is the other feeds' "handicap". Its American prices are converted to
+decimal (not yet checked against a recording)."""
 import json
 
-from bench.feed import SIDES, OddsFeed, Quote, line_value, unit_name
+from bench.feed import SIDES, OddsFeed, Quote, from_american, line_value, unit_name
 
 MARKETS = {"moneyline": "moneyline", "spread": "handicap", "total": "total"}
 
@@ -52,8 +53,8 @@ class PinnFeedFeed(OddsFeed):
             sport = self.sports.get(event.get("sportId"))
             if sport is None:
                 continue
-            outcomes = {o.get("name"): o.get("american") for o in m.get("outcomes") or []}
+            outcomes = {o.get("name"): from_american(o.get("american")) for o in m.get("outcomes") or []}
             prices = tuple(outcomes.get(side) for side in SIDES[market])
             line = None if market == "moneyline" else line_value(m.get("line"))
-            key = (event.get("parentId") or event["id"], unit_name(event.get("units")), m.get("period"), market, line)
+            key = (event["id"], unit_name(event.get("units")), m.get("period"), market, line)
             yield Quote("live" if event.get("live") else "prematch", sport, key, prices, t, snapshot)
