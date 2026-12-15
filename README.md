@@ -20,13 +20,13 @@ python -m bench.summary runs/pinnodds-20261215T0800
 
 `bench.run` records for 24 hours in one-hour slots, taking the countries in `proxies/locations.json` in turn
 (`proxies/README.md`), or from your own connection with `--direct`. It refuses to start with uncommitted changes and
-writes the commit to the run's `run.json`, so every result names the code that recorded it.
+writes the commit to the run's `run.json`, so every run names the code that recorded it.
 
 `bench.check` prints each feed's price changes per sport and how many of them were paired with the other feed's. A
 sport far below the others means a feed's class reads it wrong.
 
 `bench.summary` writes `matches.csv.gz`, one line per change both feeds delivered with both arrival times, and
-`summary.json`, every figure on the results page. Given a published `matches.csv.gz` instead of a run, it gives the
+`summary.json`, every figure on the results page and the commit of the code that made them. Given a published `matches.csv.gz` instead of a run, it gives the
 same figures.
 
 ## How it measures
