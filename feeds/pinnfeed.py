@@ -1,6 +1,7 @@
 """PinnFeed's stream: events and markets arrive as separate changes, and a market names only its event, so the class
-remembers each event. Its "spread" is the other feeds' "handicap". Its American prices are converted to
-decimal (not yet checked against a recording)."""
+remembers each event. Its "spread" is the other feeds' "handicap". Its prices are read from "american": its
+"decimal" is the American price converted at four places, so the American one is converted here as in the other
+feeds."""
 import json
 
 from bench.feed import SIDES, OddsFeed, Quote, from_american, line_value, unit_name
