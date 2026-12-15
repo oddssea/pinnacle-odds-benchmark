@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# recordings and the proxies' credentials stay on the machine
+runs/
+proxies/locations.json

@@ -1,0 +1,4 @@
+[{"id": "us", "url": "http://USER:PASSWORD@HOST:PORT"},
+ {"id": "gb", "url": "http://USER:PASSWORD@HOST:PORT"},
+ {"id": "sg", "url": "http://USER:PASSWORD@HOST:PORT"},
+ {"id": "jp", "url": "http://USER:PASSWORD@HOST:PORT"}]
