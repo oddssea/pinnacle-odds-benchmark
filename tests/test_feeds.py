@@ -3,7 +3,7 @@ import unittest
 
 import json
 
-from feeds import OddsseaFeed, OwlsInsightFeed, PinnFeedFeed, PinnoddsFeed, PinnradarFeed
+from feeds import OddsseaFeed, OwlsInsightFeed, PinnFeedFeed, PinnoddsFeed, PinnradarFeed, PinnwireFeed
 from bench.feed import RECONNECT, from_american
 from feeds import FEEDS
 
@@ -72,6 +72,8 @@ class Feeds(unittest.TestCase):
         self.assertEqual(keys(PinnradarFeed(""), update),
                          {("live", "tennis", (EVENT, "regular", 0, "handicap", -2.5), (2.11, 1.746), False)})
         self.assertIn("pinnradar", FEEDS)
+        self.assertEqual(keys(PinnwireFeed(""), update), keys(PinnoddsFeed(""), update))
+        self.assertIn("pinnwire", FEEDS)
 
     def test_from_american(self):
         # -264 is 1.3787..., which the oddssea stream gives as 1.378.
