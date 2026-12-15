@@ -2,6 +2,7 @@ import unittest
 
 from bench.compare import WARMUP_NS, changes, figures, match, summary
 from bench.feed import Quote
+from bench.normalize import rounded
 
 S = 10**9
 KEY = (1, "regular", 0, "moneyline", None)
@@ -46,9 +47,14 @@ class Match(unittest.TestCase):
 
 
 class Figures(unittest.TestCase):
+    def test_rounded(self):
+        q = Quote("live", "soccer", (1, "regular", 0, "handicap", -0.5), (3.709, 1.251, None), 0, False)
+        self.assertEqual(rounded(q, 2).prices, (3.71, 1.25, None))
+
     def test_summary(self):
         s = summary([1000.0, 300.0, -200.0, 50.0])
         self.assertEqual(s["first"], [75.0, 25.0])
+        self.assertEqual(summary([0.0, 10.0])["first"], [50.0, 50.0])    # a tie counts for the second feed
         self.assertEqual(s["median_lead_ms"], [300, 200])
         self.assertEqual(s["ahead"][0], [75.0, 25.0])
         self.assertEqual(s["sizes"][0], [25.0, 0.0])

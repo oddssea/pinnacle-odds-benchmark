@@ -75,6 +75,30 @@ class Feeds(unittest.TestCase):
         self.assertEqual(keys(PinnwireFeed(""), update), keys(PinnoddsFeed(""), update))
         self.assertIn("pinnwire", FEEDS)
 
+    def test_pinnwire_decimal_markets(self):
+        # 152 / 252 can't be American (a 68% book): PinnWire sends some markets as decimal odds times 100.
+        update = {"type": "live", "op": "upd", "sport_id": 1, "topic": "guest/1/live/ld", "rec": {
+            "id": EVENT, "units": "Regular", "isLive": True, "type": "matchup", "markets": [
+                {"type": "spread", "period": 0, "status": "open", "prices": [
+                    {"designation": "home", "points": 0.75, "price": 152},
+                    {"designation": "away", "points": -0.75, "price": 252}]},
+                {"type": "moneyline", "period": 0, "status": "open", "prices": [
+                    {"designation": "home", "price": 196}, {"designation": "away", "price": 170},
+                    {"designation": "draw", "price": 169}]}]}}
+        self.assertEqual(keys(PinnwireFeed(""), update), {
+            ("live", "soccer", (EVENT, "regular", 0, "handicap", 0.75), (1.52, 2.52), False),
+            ("live", "soccer", (EVENT, "regular", 0, "moneyline", None), (2.96, 2.7, 2.69), False)})
+
+    def test_pinnwire_prematch(self):
+        update = {"type": "prematch_ws", "topic": "guest/3/pre", "op": "upd", "sport_id": 3, "rec": {
+            "id": EVENT, "markets": [{"type": "spread", "period": 0, "status": "open", "prices": [
+                {"designation": "home", "points": -9, "price": 130}, {"designation": "away", "points": 9, "price": -150}]}]}}
+        self.assertEqual(keys(PinnwireFeed(""), update),
+                         {("prematch", "basketball", (EVENT, "regular", 0, "handicap", -9.0), (2.3, 1.666), False)})
+        snapshot = {"type": "snapshot", "stream": "prematch", "sport_id": 3, "events": [update["rec"]]}
+        self.assertEqual({q[0] for q in keys(PinnwireFeed(""), snapshot)}, {"prematch"})
+        self.assertIn("prematch", PinnwireFeed("").subscribe())
+
     def test_from_american(self):
         # -264 is 1.3787..., which the oddssea stream gives as 1.378.
         self.assertEqual([from_american(p) for p in (-264, 178, -1600, -499, 963, None)],

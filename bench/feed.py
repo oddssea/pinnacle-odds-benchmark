@@ -29,6 +29,8 @@ class OddsFeed(ABC):
     sports: dict                # the feed's own ids of the compared sports, and their names
     match_ids = False           # True: the feed keeps a match under its prematch id in play too, so oddssea's
                                 # side is keyed by its matchId
+    price_places = 3            # the decimal places the feed's prices carry: below 3, both feeds' prices are
+                                # rounded to it, so a price the feed can't send more precisely still pairs
 
     def __init__(self, key: str):
         self.key = key

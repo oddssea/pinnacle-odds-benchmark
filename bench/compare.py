@@ -71,13 +71,14 @@ def weighted_median(values: list[tuple[float, float]]) -> float:
 
 
 def summary(leads: list[float], weights: list[float] | None = None) -> dict:
-    """What the charts show: each figure as a pair, the first feed's and the second's. A tie counts for the first.
+    """What the charts show: each figure as a pair, the first feed's and the second's. The first feed is oddssea, so a
+    tie (the same arrival time in the table, to the microsecond) counts for the second: the measured feed.
     Each lead weighs 1 unless weights are given."""
     if weights is None:
         weights = [1.0] * len(leads)
     total = sum(weights)
-    a = [(lead, w) for lead, w in zip(leads, weights) if lead >= 0]
-    b = [(-lead, w) for lead, w in zip(leads, weights) if lead < 0]
+    a = [(lead, w) for lead, w in zip(leads, weights) if lead > 0]
+    b = [(-lead, w) for lead, w in zip(leads, weights) if lead <= 0]
 
     def share(side, low=0, high=float("inf")):
         return round(100 * sum(w for lead, w in side if low <= lead < high) / total, 2)

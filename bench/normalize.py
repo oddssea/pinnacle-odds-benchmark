@@ -54,7 +54,10 @@ def read_slot(run_dir: str, run: dict, slot: dict) -> list[tuple[list[Quote], di
     """Both feeds' recordings of a slot, in the order of run["feeds"].
 
     A feed with match_ids names a match by its prematch id or by its in-play event's id, so there oddssea's side is
-    keyed by the matchId, and the other feed's ids are put through oddssea's table of each event's matchId."""
+    keyed by the matchId, and the other feed's ids are put through oddssea's table of each event's matchId.
+
+    A feed whose prices carry fewer than three decimal places has both feeds' prices rounded to its places: the same
+    rule for both, so a change neither feed can show at that precision is a change for neither."""
     by_match = any(FEEDS[name].match_ids for name in run["feeds"])
     feeds = [FEEDS[name]("", by_match=by_match) if name == "oddssea" else FEEDS[name]("") for name in run["feeds"]]
     read_back = [read(os.path.join(run_dir, slot["files"][name]), feed) for name, feed in zip(run["feeds"], feeds)]
@@ -62,7 +65,14 @@ def read_slot(run_dir: str, run: dict, slot: dict) -> list[tuple[list[Quote], di
         matches = next(feed.matches for feed in feeds if feed.name == "oddssea")
         read_back = [(quotes if feed.name == "oddssea" else [as_match(q, matches) for q in quotes], info)
                      for feed, (quotes, info) in zip(feeds, read_back)]
+    places = min(feed.price_places for feed in feeds)
+    if places < 3:
+        read_back = [([rounded(q, places) for q in quotes], info) for quotes, info in read_back]
     return read_back
+
+
+def rounded(q: Quote, places: int) -> Quote:
+    return replace(q, prices=tuple(None if p is None else round(p, places) for p in q.prices))
 
 
 def as_match(q: Quote, matches: dict) -> Quote:
