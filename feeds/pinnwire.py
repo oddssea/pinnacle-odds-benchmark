@@ -1,6 +1,6 @@
-"""PinnWire's "live" and "prematch" streams: the same records as pinnodds', so they are read the same way. Its
-prematch isn't on "live" as pinnodds' is: the "prematch" stream sends a snapshot, then each push as a "prematch_ws"
-frame on a topic ending in "/pre". One connection per key: a second evicts the first.
+"""PinnWire's "live" and "prematch" streams, records in the shape of feeds/records.py. Its prematch isn't on "live":
+the "prematch" stream sends a snapshot, then each push as a "prematch_ws" frame on a topic ending in "/pre". One
+connection per key: a second evicts the first.
 
 Its prices are American, except some markets (seen on soccer handicaps and totals) whose numbers are decimal odds
 times 100: 152 and 252 for 1.52 and 2.52. As American those two would add up to a 68% book, which no market is, so a
@@ -11,7 +11,7 @@ import json
 
 from bench.feed import SIDES, Quote, from_american, line_value, unit_name
 
-from .pinnodds import MARKETS, PinnoddsFeed
+from .records import MARKETS, RecordsFeed
 
 
 def decimal_times_100(prices):
@@ -21,7 +21,7 @@ def decimal_times_100(prices):
     return sum(100 / (p + 100) for p in prices) < 1
 
 
-class PinnwireFeed(PinnoddsFeed):
+class PinnwireFeed(RecordsFeed):
     name = "pinnwire"
     price_places = 2
 

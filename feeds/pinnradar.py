@@ -1,9 +1,9 @@
-"""pinnradar's "live" stream: the same frames as pinnodds' (the same subscribe, ping, snapshot and live records), so
-it is read the same way; only the address differs."""
-from .pinnodds import PinnoddsFeed
+"""pinnradar's "live" stream, records in the shape of feeds/records.py: a snapshot, then one record per update, in
+play and prematch both. Its prices are American."""
+from .records import RecordsFeed
 
 
-class PinnradarFeed(PinnoddsFeed):
+class PinnradarFeed(RecordsFeed):
     name = "pinnradar"
 
     def url(self):

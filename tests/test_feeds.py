@@ -62,7 +62,7 @@ class Feeds(unittest.TestCase):
                                                       {"designation": "under", "price": -115, "points": 2.5}]}]}})
         self.assertEqual(got, {("prematch", "soccer", (EVENT, "regular", 0, "total", 2.5), (1.952, 1.869), False)})
 
-    def test_pinnradar_reads_as_pinnodds(self):
+    def test_record_feeds_read_one_update_alike(self):
         update = {"type": "live", "op": "upd", "sport_id": 2, "topic": "matchups/reg/sp/33/live/ld", "rec": {
             "id": EVENT, "units": "Regular", "isLive": True, "type": "matchup", "markets": [
                 {"type": "spread", "period": 0, "status": "open", "prices": [
