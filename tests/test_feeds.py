@@ -1,7 +1,9 @@
 """Each feed's class on hand-made messages in its documented shape: the same match gives the same market key."""
 import unittest
 
-from feeds import OddsseaFeed, PinnFeedFeed, PinnoddsFeed
+import json
+
+from feeds import OddsseaFeed, OwlsInsightFeed, PinnFeedFeed, PinnoddsFeed
 from bench.feed import RECONNECT, from_american
 
 MATCH = 1641550124     # the prematch match
@@ -64,7 +66,38 @@ class Feeds(unittest.TestCase):
         self.assertEqual([from_american(p) for p in (-264, 178, -1600, -499, 963, None)],
                          [1.378, 2.78, 1.062, 1.2, 10.63, None])
 
+    def test_owlsinsight_keys_a_match_by_its_prematch_id(self):
+        ours = keys(OddsseaFeed("", by_match=True), {"type": "update", "event": {
+            "id": EVENT, "matchId": MATCH, "sportId": 29, "live": True, "unit": "Regular", "markets": [
+                {"market": "1x2", "period": 0, "status": "open", "prices": {"home": 8.03, "away": 1.425, "draw": 3.45}},
+                {"market": "handicap", "period": 1, "line": -0.5, "status": "open",
+                 "prices": {"home": 2.67, "away": 1.454}},
+                {"market": "total", "period": 0, "line": 2.0, "status": "open", "prices": {"over": 1.884, "under": 1.854}}]}})
+        frame = "42" + json.dumps(["pinnacle-realtime", {"timestamp": "2026-12-15T13:36:43.000Z", "delta": True, "soccer": [
+            {"id": str(MATCH), "home_team": "Al-Arabi", "away_team": "Al-Lewaa", "isLive": True, "status": "live",
+             "bookmakers": [{"key": "pinnacle", "markets": [
+                 {"key": "h2h", "outcomes": [{"name": "Al-Arabi", "price": 703}, {"name": "Al-Lewaa", "price": -235},
+                                             {"name": "Draw", "price": 245}]},
+                 {"key": "first_half_spreads", "outcomes": [
+                     {"name": "Al-Arabi", "price": 114, "point": -0.25, "alternateLines": [{"point": -0.5, "price": 167}]},
+                     {"name": "Al-Lewaa", "price": -155, "point": 0.25, "alternateLines": [{"point": 0.5, "price": -220}]}]},
+                 {"key": "totals", "suspended": True, "outcomes": [{"name": "Over", "price": -113, "point": 2},
+                                                                  {"name": "Under", "price": -117, "point": 2}]},
+                 {"key": "team_totals", "outcomes": []}]}]}]}])
+        feed = OwlsInsightFeed("")
+        theirs = keys(feed, feed.parse(frame))
+        both = ("live", "soccer", (MATCH, "regular", 0, "moneyline", None), (8.03, 1.425, 3.45), False)
+        self.assertIn(both, ours)
+        self.assertIn(both, theirs)
+        self.assertIn(("live", "soccer", (MATCH, "regular", 1, "handicap", -0.5), (2.67, 1.454), False), theirs)
+        self.assertIn(("live", "soccer", (MATCH, "regular", 1, "handicap", -0.25), (2.14, 1.645), False), theirs)
+        self.assertEqual(len(theirs), 3)        # the suspended total and the team total left out
+        self.assertIsNone(feed.parse('40{"sid":"x"}'))
+        self.assertEqual(keys(feed, feed.parse('42["odds-update",{"soccer":[]}]')), set())
+
     def test_control(self):
+        self.assertEqual(OwlsInsightFeed("").control(2), "3")
+        self.assertTrue(OwlsInsightFeed("").subscribe().startswith('40{"subscription"'))
         self.assertEqual(PinnoddsFeed("").control({"type": "ping"}), '{"type":"pong"}')
         self.assertIs(OddsseaFeed("").control({"type": "reconnect"}), RECONNECT)
         self.assertIsNone(OddsseaFeed("").control({"type": "ready"}))

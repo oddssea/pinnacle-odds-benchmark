@@ -3,6 +3,7 @@ import gzip
 import json
 import os
 import zlib
+from dataclasses import replace
 
 from feeds import FEEDS
 from .feed import OddsFeed, Quote
@@ -37,7 +38,7 @@ def read(path: str, feed: OddsFeed) -> tuple[list[Quote], dict]:
         elif kind == "f":
             info["frames"] += 1
             try:
-                for q in feed.quotes(json.loads(data), t):
+                for q in feed.quotes(feed.parse(data), t):
                     # A market with a side missing has no price to compare.
                     if q.prices[0] is None or q.prices[1] is None:
                         continue
@@ -50,5 +51,20 @@ def read(path: str, feed: OddsFeed) -> tuple[list[Quote], dict]:
 
 
 def read_slot(run_dir: str, run: dict, slot: dict) -> list[tuple[list[Quote], dict]]:
-    """Both feeds' recordings of a slot, in the order of run["feeds"]."""
-    return [read(os.path.join(run_dir, slot["files"][name]), FEEDS[name]("")) for name in run["feeds"]]
+    """Both feeds' recordings of a slot, in the order of run["feeds"].
+
+    A feed with match_ids names a match by its prematch id or by its in-play event's id, so there oddssea's side is
+    keyed by the matchId, and the other feed's ids are put through oddssea's table of each event's matchId."""
+    by_match = any(FEEDS[name].match_ids for name in run["feeds"])
+    feeds = [FEEDS[name]("", by_match=by_match) if name == "oddssea" else FEEDS[name]("") for name in run["feeds"]]
+    read_back = [read(os.path.join(run_dir, slot["files"][name]), feed) for name, feed in zip(run["feeds"], feeds)]
+    if by_match:
+        matches = next(feed.matches for feed in feeds if feed.name == "oddssea")
+        read_back = [(quotes if feed.name == "oddssea" else [as_match(q, matches) for q in quotes], info)
+                     for feed, (quotes, info) in zip(feeds, read_back)]
+    return read_back
+
+
+def as_match(q: Quote, matches: dict) -> Quote:
+    event = matches.get(q.market[0], q.market[0])
+    return q if event == q.market[0] else replace(q, market=(event, *q.market[1:]))

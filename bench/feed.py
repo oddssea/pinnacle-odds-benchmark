@@ -2,6 +2,7 @@
 
 The recorder uses url(), headers(), subscribe() and control() while recording. quotes() runs only when a recording
 is read back, so a mistake in it is fixed by reading the recording again."""
+import json
 from abc import ABC, abstractmethod
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -25,7 +26,9 @@ class Quote:
 
 class OddsFeed(ABC):
     name: str
-    sports: dict[int, str]      # the feed's own ids of the compared sports, and their names
+    sports: dict                # the feed's own ids of the compared sports, and their names
+    match_ids = False           # True: the feed keeps a match under its prematch id in play too, so oddssea's
+                                # side is keyed by its matchId
 
     def __init__(self, key: str):
         self.key = key
@@ -42,6 +45,10 @@ class OddsFeed(ABC):
     def control(self, message: dict) -> str | object | None:
         """The answer to a short message such as a ping: text to send back, RECONNECT, or None."""
         return None
+
+    def parse(self, text: str):
+        """A recorded message as quotes() reads it."""
+        return json.loads(text)
 
     def reset(self) -> None:
         """Forget what the last connection sent. Called at each new connection while reading a recording."""

@@ -9,6 +9,11 @@ class OddsseaFeed(OddsFeed):
     name = "oddssea"
     sports = {29: "soccer", 4: "basketball", 33: "tennis", 19: "hockey", 12: "e-sports", 34: "volleyball"}
 
+    def __init__(self, key, by_match=False):
+        super().__init__(key)
+        self.by_match = by_match
+        self.matches = {}       # each event's matchId, for a feed that may name a match by either
+
     def url(self):
         return "wss://api.oddssea.dev/v1/stream"
 
@@ -37,6 +42,10 @@ class OddsseaFeed(OddsFeed):
             if m.get("status") != "open" or market not in SIDES:
                 continue
             prices = tuple(decimal((m.get("prices") or {}).get(side)) for side in SIDES[market])
-            # The event's own id, not its matchId: the other feeds give an in-play event the id it has in play.
-            key = (event["id"], unit_name(event.get("unit")), m["period"], market, line_value(m.get("line")))
+            # The event's own id, as most feeds give an in-play event the id it has in play; the matchId (the
+            # prematch id) for a feed that keeps a match under it in play too.
+            event_id = event["id"]
+            if self.by_match and event.get("matchId"):
+                event_id = self.matches[event["id"]] = event["matchId"]
+            key = (event_id, unit_name(event.get("unit")), m["period"], market, line_value(m.get("line")))
             yield Quote(phase, sport, key, prices, t, message["type"] == "snapshot")
