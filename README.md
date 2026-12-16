@@ -5,6 +5,23 @@ side on one machine and, for every price change both delivered, counts which arr
 
 Results and the method in full: https://oddssea.dev/benchmark
 
+## Results
+
+Recorded 15–16 December 2026, one run per feed from four countries (the US, the UK, Singapore, Japan), sports
+weighted equally. "First" is the share of changes both feeds delivered that reached the machine first through
+oddssea; a tie counts for the other feed. The leads are the medians of the side that was first.
+
+| Feed | Hours | In play: changes | oddssea first | Median lead, oddssea / feed | Prematch: changes | oddssea first | Median lead, oddssea / feed |
+|---|---|---|---|---|---|---|---|
+| pinnodds | 24 | 2,056,424 | 89% | 692 ms / 191 ms | 220,926 | 98% | 5.8 s / 2.0 s |
+| PinnFeed | 24 | 2,073,647 | 93% | 694 ms / 130 ms | 292,796 | 96% | 3.5 s / 1.3 s |
+| pinnradar | 24 | 2,063,599 | 89% | 717 ms / 175 ms | 224,317 | 98% | 5.7 s / 932 ms |
+| Owls Insight | 24 | 570,274 | 99% | 3.3 s / 4.6 s | 128,942 | 99% | 9.3 s / 3.9 s |
+| PinnWire | 20 | 1,465,357 | 78% | 432 ms / 28 ms | 225,767 | 86% | 1.9 s / 43 ms |
+
+PinnWire sends some prices at two decimal places, so both feeds are compared at two for it. Each run's figures are
+in `results/<feed>/<run>/summary.json`, with the commit of the code that made them; `run.json` is the recording's.
+
 ## Run it
 
 Python 3.13 or newer.

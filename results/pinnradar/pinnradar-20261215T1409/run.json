@@ -1,0 +1,1020 @@
+{
+ "feeds": [
+  "oddssea",
+  "pinnradar"
+ ],
+ "commit": "48fea950752707342dd443976400a7afc7a3edf8",
+ "dirty": false,
+ "python": "3.13.5",
+ "websockets": "17.1",
+ "system": "Linux",
+ "started": "2026-12-15T14:09:32+00:00",
+ "slot_minutes": 60,
+ "slots": [
+  {
+   "slot": 0,
+   "location": "us",
+   "start": "2026-12-15T14:09:32+00:00",
+   "exit": {
+    "country": "us",
+    "city": "Atlanta",
+    "region": "Georgia"
+   },
+   "files": {
+    "oddssea": "00-us-oddssea.frames.gz",
+    "pinnradar": "00-us-pinnradar.frames.gz"
+   },
+   "feeds": {
+    "oddssea": {
+     "feed": "oddssea",
+     "frames": 15161,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3598.7,
+     "handshake_ms": [
+      947
+     ],
+     "edges": []
+    },
+    "pinnradar": {
+     "feed": "pinnradar",
+     "frames": 13511,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3598.7,
+     "handshake_ms": [
+      897
+     ],
+     "edges": [
+      "ATL"
+     ]
+    }
+   },
+   "end": "2026-12-15T15:09:32+00:00"
+  },
+  {
+   "slot": 1,
+   "location": "gb",
+   "start": "2026-12-15T15:09:32+00:00",
+   "exit": {
+    "country": "gb",
+    "city": "London",
+    "region": "England"
+   },
+   "files": {
+    "oddssea": "01-gb-oddssea.frames.gz",
+    "pinnradar": "01-gb-pinnradar.frames.gz"
+   },
+   "feeds": {
+    "oddssea": {
+     "feed": "oddssea",
+     "frames": 13878,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3599.3,
+     "handshake_ms": [
+      227
+     ],
+     "edges": []
+    },
+    "pinnradar": {
+     "feed": "pinnradar",
+     "frames": 19022,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3599.1,
+     "handshake_ms": [
+      327
+     ],
+     "edges": [
+      "LHR"
+     ]
+    }
+   },
+   "end": "2026-12-15T16:09:32+00:00"
+  },
+  {
+   "slot": 2,
+   "location": "sg",
+   "start": "2026-12-15T16:09:32+00:00",
+   "exit": {
+    "country": "sg",
+    "city": "Singapore",
+    "region": "Singapore"
+   },
+   "files": {
+    "oddssea": "02-sg-oddssea.frames.gz",
+    "pinnradar": "02-sg-pinnradar.frames.gz"
+   },
+   "feeds": {
+    "oddssea": {
+     "feed": "oddssea",
+     "frames": 18073,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3597.8,
+     "handshake_ms": [
+      1427
+     ],
+     "edges": []
+    },
+    "pinnradar": {
+     "feed": "pinnradar",
+     "frames": 13400,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3597.3,
+     "handshake_ms": [
+      1898
+     ],
+     "edges": [
+      "SIN"
+     ]
+    }
+   },
+   "end": "2026-12-15T17:09:32+00:00"
+  },
+  {
+   "slot": 3,
+   "location": "jp",
+   "start": "2026-12-15T17:09:32+00:00",
+   "exit": {
+    "country": "jp",
+    "city": "Tokyo",
+    "region": "Tokyo"
+   },
+   "files": {
+    "oddssea": "03-jp-oddssea.frames.gz",
+    "pinnradar": "03-jp-pinnradar.frames.gz"
+   },
+   "feeds": {
+    "oddssea": {
+     "feed": "oddssea",
+     "frames": 23808,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3596.8,
+     "handshake_ms": [
+      1952
+     ],
+     "edges": []
+    },
+    "pinnradar": {
+     "feed": "pinnradar",
+     "frames": 18243,
+     "connects": 4,
+     "closes": [
+      "ConnectionClosedError",
+      "ConnectionClosedError",
+      "ConnectionClosedError"
+     ],
+     "connected_s": 3574.8,
+     "handshake_ms": [
+      1848,
+      2672,
+      1895,
+      11511
+     ],
+     "edges": [
+      "NRT"
+     ]
+    }
+   },
+   "end": "2026-12-15T18:09:32+00:00"
+  },
+  {
+   "slot": 4,
+   "location": "us",
+   "start": "2026-12-15T18:09:32+00:00",
+   "exit": {
+    "country": "us",
+    "city": "Atlanta",
+    "region": "Georgia"
+   },
+   "files": {
+    "oddssea": "04-us-oddssea.frames.gz",
+    "pinnradar": "04-us-pinnradar.frames.gz"
+   },
+   "feeds": {
+    "oddssea": {
+     "feed": "oddssea",
+     "frames": 25794,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3597.9,
+     "handshake_ms": [
+      1127
+     ],
+     "edges": []
+    },
+    "pinnradar": {
+     "feed": "pinnradar",
+     "frames": 20188,
+     "connects": 2,
+     "closes": [
+      "ConnectionClosedError"
+     ],
+     "connected_s": 3594.9,
+     "handshake_ms": [
+      995,
+      1100
+     ],
+     "edges": [
+      "ATL"
+     ]
+    }
+   },
+   "end": "2026-12-15T19:09:32+00:00"
+  },
+  {
+   "slot": 5,
+   "location": "gb",
+   "start": "2026-12-15T19:09:32+00:00",
+   "exit": {
+    "country": "gb",
+    "city": "London",
+    "region": "England"
+   },
+   "files": {
+    "oddssea": "05-gb-oddssea.frames.gz",
+    "pinnradar": "05-gb-pinnradar.frames.gz"
+   },
+   "feeds": {
+    "oddssea": {
+     "feed": "oddssea",
+     "frames": 28402,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3599.2,
+     "handshake_ms": [
+      236
+     ],
+     "edges": []
+    },
+    "pinnradar": {
+     "feed": "pinnradar",
+     "frames": 23974,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3599.2,
+     "handshake_ms": [
+      214
+     ],
+     "edges": [
+      "LHR"
+     ]
+    }
+   },
+   "end": "2026-12-15T20:09:32+00:00"
+  },
+  {
+   "slot": 6,
+   "location": "sg",
+   "start": "2026-12-15T20:09:32+00:00",
+   "exit": {
+    "country": "sg",
+    "city": "Singapore",
+    "region": "Singapore"
+   },
+   "files": {
+    "oddssea": "06-sg-oddssea.frames.gz",
+    "pinnradar": "06-sg-pinnradar.frames.gz"
+   },
+   "feeds": {
+    "oddssea": {
+     "feed": "oddssea",
+     "frames": 24107,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3597.9,
+     "handshake_ms": [
+      1361
+     ],
+     "edges": []
+    },
+    "pinnradar": {
+     "feed": "pinnradar",
+     "frames": 22273,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3597.9,
+     "handshake_ms": [
+      1295
+     ],
+     "edges": [
+      "SIN"
+     ]
+    }
+   },
+   "end": "2026-12-15T21:09:32+00:00"
+  },
+  {
+   "slot": 7,
+   "location": "jp",
+   "start": "2026-12-15T21:09:32+00:00",
+   "exit": {
+    "country": "jp",
+    "city": "Tokyo",
+    "region": "Tokyo"
+   },
+   "files": {
+    "oddssea": "07-jp-oddssea.frames.gz",
+    "pinnradar": "07-jp-pinnradar.frames.gz"
+   },
+   "feeds": {
+    "oddssea": {
+     "feed": "oddssea",
+     "frames": 13122,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3596.9,
+     "handshake_ms": [
+      1869
+     ],
+     "edges": []
+    },
+    "pinnradar": {
+     "feed": "pinnradar",
+     "frames": 10720,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3596.7,
+     "handshake_ms": [
+      2154
+     ],
+     "edges": [
+      "NRT"
+     ]
+    }
+   },
+   "end": "2026-12-15T22:09:32+00:00"
+  },
+  {
+   "slot": 8,
+   "location": "us",
+   "start": "2026-12-15T22:09:32+00:00",
+   "exit": {
+    "country": "us",
+    "city": "Atlanta",
+    "region": "Georgia"
+   },
+   "files": {
+    "oddssea": "08-us-oddssea.frames.gz",
+    "pinnradar": "08-us-pinnradar.frames.gz"
+   },
+   "feeds": {
+    "oddssea": {
+     "feed": "oddssea",
+     "frames": 7154,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3598.1,
+     "handshake_ms": [
+      913
+     ],
+     "edges": []
+    },
+    "pinnradar": {
+     "feed": "pinnradar",
+     "frames": 4126,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3598.1,
+     "handshake_ms": [
+      890
+     ],
+     "edges": [
+      "ATL"
+     ]
+    }
+   },
+   "end": "2026-12-15T23:09:32+00:00"
+  },
+  {
+   "slot": 9,
+   "location": "gb",
+   "start": "2026-12-15T23:09:32+00:00",
+   "exit": {
+    "country": "gb",
+    "city": "London",
+    "region": "England"
+   },
+   "files": {
+    "oddssea": "09-gb-oddssea.frames.gz",
+    "pinnradar": "09-gb-pinnradar.frames.gz"
+   },
+   "feeds": {
+    "oddssea": {
+     "feed": "oddssea",
+     "frames": 8282,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3599.2,
+     "handshake_ms": [
+      235
+     ],
+     "edges": []
+    },
+    "pinnradar": {
+     "feed": "pinnradar",
+     "frames": 5272,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3599.2,
+     "handshake_ms": [
+      215
+     ],
+     "edges": [
+      "LHR"
+     ]
+    }
+   },
+   "end": "2026-12-16T00:09:32+00:00"
+  },
+  {
+   "slot": 10,
+   "location": "sg",
+   "start": "2026-12-16T00:09:32+00:00",
+   "exit": {
+    "country": "sg",
+    "city": "Singapore",
+    "region": "Singapore"
+   },
+   "files": {
+    "oddssea": "10-sg-oddssea.frames.gz",
+    "pinnradar": "10-sg-pinnradar.frames.gz"
+   },
+   "feeds": {
+    "oddssea": {
+     "feed": "oddssea",
+     "frames": 10105,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3597.8,
+     "handshake_ms": [
+      1388
+     ],
+     "edges": []
+    },
+    "pinnradar": {
+     "feed": "pinnradar",
+     "frames": 6425,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3597.9,
+     "handshake_ms": [
+      1298
+     ],
+     "edges": [
+      "SIN"
+     ]
+    }
+   },
+   "end": "2026-12-16T01:09:32+00:00"
+  },
+  {
+   "slot": 11,
+   "location": "jp",
+   "start": "2026-12-16T01:09:32+00:00",
+   "exit": {
+    "country": "jp",
+    "city": "Tokyo",
+    "region": "Tokyo"
+   },
+   "files": {
+    "oddssea": "11-jp-oddssea.frames.gz",
+    "pinnradar": "11-jp-pinnradar.frames.gz"
+   },
+   "feeds": {
+    "oddssea": {
+     "feed": "oddssea",
+     "frames": 11479,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3596.8,
+     "handshake_ms": [
+      1918
+     ],
+     "edges": []
+    },
+    "pinnradar": {
+     "feed": "pinnradar",
+     "frames": 7136,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3596.6,
+     "handshake_ms": [
+      2224
+     ],
+     "edges": [
+      "NRT"
+     ]
+    }
+   },
+   "end": "2026-12-16T02:09:32+00:00"
+  },
+  {
+   "slot": 12,
+   "location": "us",
+   "start": "2026-12-16T02:09:32+00:00",
+   "exit": {
+    "country": "us",
+    "city": "Atlanta",
+    "region": "Georgia"
+   },
+   "files": {
+    "oddssea": "12-us-oddssea.frames.gz",
+    "pinnradar": "12-us-pinnradar.frames.gz"
+   },
+   "feeds": {
+    "oddssea": {
+     "feed": "oddssea",
+     "frames": 9657,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3598.0,
+     "handshake_ms": [
+      935
+     ],
+     "edges": []
+    },
+    "pinnradar": {
+     "feed": "pinnradar",
+     "frames": 5679,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3598.1,
+     "handshake_ms": [
+      914
+     ],
+     "edges": [
+      "ATL"
+     ]
+    }
+   },
+   "end": "2026-12-16T03:09:32+00:00"
+  },
+  {
+   "slot": 13,
+   "location": "gb",
+   "start": "2026-12-16T03:09:32+00:00",
+   "exit": {
+    "country": "gb",
+    "city": "London",
+    "region": "England"
+   },
+   "files": {
+    "oddssea": "13-gb-oddssea.frames.gz",
+    "pinnradar": "13-gb-pinnradar.frames.gz"
+   },
+   "feeds": {
+    "oddssea": {
+     "feed": "oddssea",
+     "frames": 6605,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3599.3,
+     "handshake_ms": [
+      228
+     ],
+     "edges": []
+    },
+    "pinnradar": {
+     "feed": "pinnradar",
+     "frames": 3475,
+     "connects": 2,
+     "closes": [
+      "ConnectionClosedError"
+     ],
+     "connected_s": 3597.1,
+     "handshake_ms": [
+      202,
+      196
+     ],
+     "edges": [
+      "LHR"
+     ]
+    }
+   },
+   "end": "2026-12-16T04:09:32+00:00"
+  },
+  {
+   "slot": 14,
+   "location": "sg",
+   "start": "2026-12-16T04:09:32+00:00",
+   "exit": {
+    "country": "sg",
+    "city": "Singapore",
+    "region": "Singapore"
+   },
+   "files": {
+    "oddssea": "14-sg-oddssea.frames.gz",
+    "pinnradar": "14-sg-pinnradar.frames.gz"
+   },
+   "feeds": {
+    "oddssea": {
+     "feed": "oddssea",
+     "frames": 4615,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3597.9,
+     "handshake_ms": [
+      1348
+     ],
+     "edges": []
+    },
+    "pinnradar": {
+     "feed": "pinnradar",
+     "frames": 2680,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3597.8,
+     "handshake_ms": [
+      1386
+     ],
+     "edges": [
+      "SIN"
+     ]
+    }
+   },
+   "end": "2026-12-16T05:09:32+00:00"
+  },
+  {
+   "slot": 15,
+   "location": "jp",
+   "start": "2026-12-16T05:09:32+00:00",
+   "exit": {
+    "country": "jp",
+    "city": "Tokyo",
+    "region": "Tokyo"
+   },
+   "files": {
+    "oddssea": "15-jp-oddssea.frames.gz",
+    "pinnradar": "15-jp-pinnradar.frames.gz"
+   },
+   "feeds": {
+    "oddssea": {
+     "feed": "oddssea",
+     "frames": 3421,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3596.9,
+     "handshake_ms": [
+      1916
+     ],
+     "edges": []
+    },
+    "pinnradar": {
+     "feed": "pinnradar",
+     "frames": 1969,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3596.9,
+     "handshake_ms": [
+      1889
+     ],
+     "edges": [
+      "NRT"
+     ]
+    }
+   },
+   "end": "2026-12-16T06:09:32+00:00"
+  },
+  {
+   "slot": 16,
+   "location": "us",
+   "start": "2026-12-16T06:09:32+00:00",
+   "exit": {
+    "country": "us",
+    "city": "Atlanta",
+    "region": "Georgia"
+   },
+   "files": {
+    "oddssea": "16-us-oddssea.frames.gz",
+    "pinnradar": "16-us-pinnradar.frames.gz"
+   },
+   "feeds": {
+    "oddssea": {
+     "feed": "oddssea",
+     "frames": 4079,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3598.2,
+     "handshake_ms": [
+      921
+     ],
+     "edges": []
+    },
+    "pinnradar": {
+     "feed": "pinnradar",
+     "frames": 2413,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3598.2,
+     "handshake_ms": [
+      878
+     ],
+     "edges": [
+      "ATL"
+     ]
+    }
+   },
+   "end": "2026-12-16T07:09:32+00:00"
+  },
+  {
+   "slot": 17,
+   "location": "gb",
+   "start": "2026-12-16T07:09:32+00:00",
+   "exit": {
+    "country": "gb",
+    "city": "London",
+    "region": "England"
+   },
+   "files": {
+    "oddssea": "17-gb-oddssea.frames.gz",
+    "pinnradar": "17-gb-pinnradar.frames.gz"
+   },
+   "feeds": {
+    "oddssea": {
+     "feed": "oddssea",
+     "frames": 4410,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3599.3,
+     "handshake_ms": [
+      219
+     ],
+     "edges": []
+    },
+    "pinnradar": {
+     "feed": "pinnradar",
+     "frames": 2899,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3599.2,
+     "handshake_ms": [
+      216
+     ],
+     "edges": [
+      "LHR"
+     ]
+    }
+   },
+   "end": "2026-12-16T08:09:32+00:00"
+  },
+  {
+   "slot": 18,
+   "location": "sg",
+   "start": "2026-12-16T08:09:32+00:00",
+   "exit": {
+    "country": "sg",
+    "city": "Singapore",
+    "region": "Singapore"
+   },
+   "files": {
+    "oddssea": "18-sg-oddssea.frames.gz",
+    "pinnradar": "18-sg-pinnradar.frames.gz"
+   },
+   "feeds": {
+    "oddssea": {
+     "feed": "oddssea",
+     "frames": 6791,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3597.9,
+     "handshake_ms": [
+      1367
+     ],
+     "edges": []
+    },
+    "pinnradar": {
+     "feed": "pinnradar",
+     "frames": 5594,
+     "connects": 2,
+     "closes": [
+      "ConnectionClosedError"
+     ],
+     "connected_s": 3594.6,
+     "handshake_ms": [
+      1338,
+      1310
+     ],
+     "edges": [
+      "SIN"
+     ]
+    }
+   },
+   "end": "2026-12-16T09:09:32+00:00"
+  },
+  {
+   "slot": 19,
+   "location": "jp",
+   "start": "2026-12-16T09:09:32+00:00",
+   "exit": {
+    "country": "jp",
+    "city": "Tokyo",
+    "region": "Tokyo"
+   },
+   "files": {
+    "oddssea": "19-jp-oddssea.frames.gz",
+    "pinnradar": "19-jp-pinnradar.frames.gz"
+   },
+   "feeds": {
+    "oddssea": {
+     "feed": "oddssea",
+     "frames": 11306,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3596.9,
+     "handshake_ms": [
+      1936
+     ],
+     "edges": []
+    },
+    "pinnradar": {
+     "feed": "pinnradar",
+     "frames": 7465,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3596.9,
+     "handshake_ms": [
+      1892
+     ],
+     "edges": [
+      "NRT"
+     ]
+    }
+   },
+   "end": "2026-12-16T10:09:32+00:00"
+  },
+  {
+   "slot": 20,
+   "location": "us",
+   "start": "2026-12-16T10:09:32+00:00",
+   "exit": {
+    "country": "us",
+    "city": "Atlanta",
+    "region": "Georgia"
+   },
+   "files": {
+    "oddssea": "20-us-oddssea.frames.gz",
+    "pinnradar": "20-us-pinnradar.frames.gz"
+   },
+   "feeds": {
+    "oddssea": {
+     "feed": "oddssea",
+     "frames": 16219,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3594.3,
+     "handshake_ms": [
+      4742
+     ],
+     "edges": []
+    },
+    "pinnradar": {
+     "feed": "pinnradar",
+     "frames": 12877,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3598.1,
+     "handshake_ms": [
+      892
+     ],
+     "edges": [
+      "ATL"
+     ]
+    }
+   },
+   "end": "2026-12-16T11:09:32+00:00"
+  },
+  {
+   "slot": 21,
+   "location": "gb",
+   "start": "2026-12-16T11:09:32+00:00",
+   "exit": {
+    "country": "gb",
+    "city": "London",
+    "region": "England"
+   },
+   "files": {
+    "oddssea": "21-gb-oddssea.frames.gz",
+    "pinnradar": "21-gb-pinnradar.frames.gz"
+   },
+   "feeds": {
+    "oddssea": {
+     "feed": "oddssea",
+     "frames": 19863,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3599.2,
+     "handshake_ms": [
+      247
+     ],
+     "edges": []
+    },
+    "pinnradar": {
+     "feed": "pinnradar",
+     "frames": 14858,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3599.2,
+     "handshake_ms": [
+      239
+     ],
+     "edges": [
+      "LHR"
+     ]
+    }
+   },
+   "end": "2026-12-16T12:09:32+00:00"
+  },
+  {
+   "slot": 22,
+   "location": "sg",
+   "start": "2026-12-16T12:09:32+00:00",
+   "exit": {
+    "country": "sg",
+    "city": "Singapore",
+    "region": "Singapore"
+   },
+   "files": {
+    "oddssea": "22-sg-oddssea.frames.gz",
+    "pinnradar": "22-sg-pinnradar.frames.gz"
+   },
+   "feeds": {
+    "oddssea": {
+     "feed": "oddssea",
+     "frames": 17937,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3597.8,
+     "handshake_ms": [
+      1405
+     ],
+     "edges": []
+    },
+    "pinnradar": {
+     "feed": "pinnradar",
+     "frames": 12388,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3597.9,
+     "handshake_ms": [
+      1313
+     ],
+     "edges": [
+      "SIN"
+     ]
+    }
+   },
+   "end": "2026-12-16T13:09:32+00:00"
+  },
+  {
+   "slot": 23,
+   "location": "jp",
+   "start": "2026-12-16T13:09:32+00:00",
+   "exit": {
+    "country": "jp",
+    "city": "Tokyo",
+    "region": "Tokyo"
+   },
+   "files": {
+    "oddssea": "23-jp-oddssea.frames.gz",
+    "pinnradar": "23-jp-pinnradar.frames.gz"
+   },
+   "feeds": {
+    "oddssea": {
+     "feed": "oddssea",
+     "frames": 14584,
+     "connects": 1,
+     "closes": [],
+     "connected_s": 3596.9,
+     "handshake_ms": [
+      1903
+     ],
+     "edges": []
+    },
+    "pinnradar": {
+     "feed": "pinnradar",
+     "frames": 29675,
+     "connects": 3,
+     "closes": [
+      "ConnectionClosedError",
+      "ConnectionClosedError"
+     ],
+     "connected_s": 3580.6,
+     "handshake_ms": [
+      1983,
+      10168,
+      2015
+     ],
+     "edges": [
+      "NRT"
+     ]
+    }
+   },
+   "end": "2026-12-16T14:09:32+00:00"
+  }
+ ]
+}
