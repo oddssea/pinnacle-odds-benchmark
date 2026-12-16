@@ -22,6 +22,11 @@ oddssea; a tie counts for the other feed. The leads are the medians of the side 
 PinnWire sends some prices at two decimal places, so both feeds are compared at two for it. Each run's figures are
 in `results/<feed>/<run>/summary.json`, with the commit of the code that made them; `run.json` is the recording's.
 
+Each run's matched changes, one line per change both feeds delivered with both arrival times, are attached to the
+release `runs-2026-12-15` as `<run>.matches.csv.gz`. To check a run's figures, put its table in a folder of its own
+and run `python -m bench.summary <folder>/<run>.matches.csv.gz`: the `figures` in the `summary.json` it writes there
+are the same as in `results/`.
+
 ## Run it
 
 Python 3.13 or newer.
