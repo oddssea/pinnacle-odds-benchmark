@@ -19,6 +19,10 @@ oddssea; a tie counts for the other feed. The leads are the medians of the side 
 | PinnFeed | 24 | 2,073,647 | 93% | 694 ms / 130 ms | 292,796 | 96% | 3.5 s / 1.3 s |
 | Owls Insight | 24 | 570,274 | 99% | 3.3 s / 4.6 s | 128,942 | 99% | 9.3 s / 3.9 s |
 
+Over every change compared, whichever feed was first, the median difference was in oddssea's favour against each
+feed: in play 261 ms (PinnWire), 616 ms (pinnodds), 640 ms (pinnradar), 660 ms (PinnFeed) and 3.3 s (Owls Insight);
+prematch 1.7 s, 5.7 s, 5.6 s, 3.5 s and 9.3 s.
+
 PinnWire sends some prices at two decimal places, so both feeds are compared at two for it. Each run's figures are
 in `results/<feed>/<run>/summary.json`, with the commit of the code that made them; `run.json` is the recording's.
 
@@ -49,7 +53,8 @@ sport far below the others means a feed's class reads it wrong.
 
 `bench.summary` writes `matches.csv.gz`, one line per change both feeds delivered with both arrival times, and
 `summary.json`, every figure on the results page and the commit of the code that made them. Given a published `matches.csv.gz` instead of a run, it gives the
-same figures.
+same figures. From a run it also counts each feed's changes, compared or not (`changes` in `summary.json`); a table
+holds only the compared ones, so that part comes from the recordings.
 
 ## How it measures
 
