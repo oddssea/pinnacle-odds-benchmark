@@ -89,6 +89,8 @@ def summary(leads: list[float], weights: list[float] | None = None) -> dict:
     return {"n": len(leads),
             "first": [share(a), share(b)],
             "median_lead_ms": [median(a), median(b)],
+            # over every change, whichever was first: above zero when the first feed was ahead at the median
+            "median_difference_ms": round(weighted_median(list(zip(leads, weights)))) if leads else None,
             "ahead": [[share(a, ms), share(b, ms)] for ms in AHEAD_MS],
             "sizes": [[share(a, low, high), share(b, low, high)] for low, high in SIZES_MS]}
 

@@ -50,7 +50,8 @@ class Summary(unittest.TestCase):
                    "slots": [{"slot": 0, "location": "us", "files": {"oddssea": "a.gz", "pinnodds": "b.gz"}}]}
             with open(os.path.join(d, "run.json"), "w") as fh:
                 json.dump(run, fh)
-            rows = table_rows(write_table(d))
+            table, counts = write_table(d)
+            rows = table_rows(table)
             qa, _ = read(os.path.join(d, "a.gz"), OddsseaFeed(""))
             qb, _ = read(os.path.join(d, "b.gz"), PinnoddsFeed(""))
         direct = [("us", x.phase, x.sport, (y.t - x.t) / 1e6) for x, y in match(changes(qa, 0), changes(qb, 0))]
@@ -59,6 +60,7 @@ class Summary(unittest.TestCase):
         f = figures(rows)["live"]["all"]["soccer"]
         self.assertEqual(f["median_lead_ms"], [300, 200])
         self.assertEqual(f["first"], [74.68, 25.32])
+        self.assertEqual(counts, {"live": {"us": {"soccer": [79, 79, 79]}}})
 
 
 if __name__ == "__main__":

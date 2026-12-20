@@ -56,6 +56,7 @@ class Figures(unittest.TestCase):
         self.assertEqual(s["first"], [75.0, 25.0])
         self.assertEqual(summary([0.0, 10.0])["first"], [50.0, 50.0])    # a tie counts for the second feed
         self.assertEqual(s["median_lead_ms"], [300, 200])
+        self.assertEqual(s["median_difference_ms"], 50)      # the lower of the middle two of -200, 50, 300, 1000
         self.assertEqual(s["ahead"][0], [75.0, 25.0])
         self.assertEqual(s["sizes"][0], [25.0, 0.0])
 
